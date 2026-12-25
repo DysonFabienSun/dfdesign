@@ -1,0 +1,12 @@
+{
+  "name": "my-app",
+  "version": "1.0.0",
+  "adapt": "release/ADAPT.md",
+  "agentStart": "release/AGENT-START.md",
+  "include": ["LICENSE", "README.md", "src/"],
+  "exclude": [],
+  "personalPatterns": ["a regular expression for a private folder name"],
+  "identity": ["another name or handle to look for"],
+  "publicNames": ["a name you chose to publish, such as the licence holder"],
+  "expected": []
+}

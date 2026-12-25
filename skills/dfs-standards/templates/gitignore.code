@@ -1,0 +1,29 @@
+# --- agent scratch  ---
+.scratch/
+
+# --- local personal overrides ---
+AGENTS.local.md
+
+# --- public repos only  ---
+# /AGENTS.md
+# /plans/
+
+# --- environments and build output (keep the lines for this stack) ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+target/
+build/
+dist/
+
+# --- app runtime data, media, personal records (adjust) ---
+cache/
+*.log
+# ledger/        # only if the project keeps a private, untracked ledger
+
+# --- secrets ---
+.env
+*.key

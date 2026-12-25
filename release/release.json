@@ -1,0 +1,10 @@
+{
+  "name": "dfdesign",
+  "version": "1.0.0",
+  "adapt": "release/ADAPT.md",
+  "agentStart": "release/AGENT-START.md",
+  "include": [".gitignore", "LICENSE", "README.md", "README.zh-CN.md", "assets/", "docs/", "scripts/", "skills/"],
+  "personalPatterns": ["1\\. Workflow", "2\\. Library", "Projects-II", "Resources \\(for Projects\\)"],
+  "expected": [],
+  "publicNames": ["DFS1"]
+}
