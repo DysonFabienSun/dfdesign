@@ -67,7 +67,12 @@ Before a repository becomes public, also scan its whole history and the names an
 1. Extract or clone what will be shared into a new folder with a space in its name. Give it its own settings, data and ports, so it can't touch the owner's copy.
 2. Follow the wizard exactly as written. Fix the wizard, not the test, when a step needs knowledge that isn't in it.
 3. Run the project's tests there. Then test updating, removing and installing over something that already exists.
-4. If the owner agrees, give a fresh agent only the sentence and the folder. Watch what it asks, where it guesses, and whether it changes anything without asking. This finds the most.
+4. **Recommend a test with a fresh agent,** every time, before the owner sends or publishes anything. Ask it as a question with "yes" recommended, and start the agent only after the owner agrees. This finds the most.
+   - Use a new agent or session, not one that helped build the release. Give it only the folder and the one sentence, and nothing about the project.
+   - Have it send you every question it would ask the user, and answer as the recipient. Answer only what it asks. If it can't reach you, the owner can answer it directly.
+   - Set limits that protect this computer: the owner's installed copy, live settings, keys, paid requests, and where it may write. A limit can also hide a question the wizard should ask, so say which ones it did.
+   - Ask for a report on what it ran, where the wizard was wrong or made it guess, and what it did without asking.
+   - Check that the owner's copy is unchanged, fix what's real, export again and retest. Tell the owner if no agent ran the revised wizard.
 5. Say what you couldn't test, such as other operating systems or agents.
 
 ## 7. Share it
