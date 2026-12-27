@@ -66,7 +66,22 @@
 | [dfs-localize-cn-en](skills/dfs-localize-cn-en/SKILL.md) | “把这个应用翻译成中文”，或翻译成英文 |
 | [dfs-standards](skills/dfs-standards/SKILL.md) | “看看我的 DFDesign 设置” |
 
+## 在对话中怎么回复
+
 计划、问题和检查结果都有简短的编号，所以一句 `P1 fix R1-A, waive R1-B`（修复 A，不处理 B）就能说清楚。这些短语也可以换成中文，意思清楚就行。
+
+| 回复 | 作用 |
+|---|---|
+| `ok` | 采用推荐的答案并继续 |
+| `ok, Q2b` | 同上，但问题 2 选 b |
+| `Q1a Q2c` | 只回答这几个问题 |
+| `go` | 开始已经商定的工作 |
+| `P1 review` | 检查计划 1 的结果 |
+| `fix R1-A` | 修复这个问题 |
+| `waive R1-B` | 这个问题保持原样，不处理 |
+| `later R1-C` | 记下来，以后再说 |
+| `drop P1` | 放弃这个计划，并记录原因 |
+| `accept` | 接受通过检查的结果，并合并计划 |
 
 DFDesign 自己的安装向导，就是按 `dfs-agent-installer` 的方法做的。
 
@@ -82,7 +97,9 @@ DFDesign 自己的安装向导，就是按 `dfs-agent-installer` 的方法做的
 
 你的选择都保存在 `skills/dfs-standards/settings.local.md` 这一个文件里，也可以让智能体帮你改。其余内容都是 Markdown，可以随意编辑。更新、移除和修改技能的方法见 zip 中的 `ADAPT.md`，在仓库里则是 [release/ADAPT.md](https://github.com/DysonFabienSun/dfdesign/blob/main/release/ADAPT.md)。
 
-DFDesign 可以单独使用。如果你经常需要在几种设计之间做选择，可以试试 [DFDesigner](https://github.com/DysonFabienSun/dfdesigner)，它是一款独立的查看工具，点一下就能选中喜欢的方案。
+## 搭配使用
+
+DFDesign 可以单独使用。[DFDesigner](https://github.com/DysonFabienSun/dfdesigner) 是一款 Windows 查看器，用来显示智能体制作的设计。两者搭配时，智能体会把计划中需要看图决定的问题做成画板，你点选喜欢的方案并回复 `picks`，选择就会写进计划。
 
 ## 写给智能体
 

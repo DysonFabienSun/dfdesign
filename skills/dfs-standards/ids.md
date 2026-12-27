@@ -41,7 +41,8 @@ One word before the IDs. With no ID, a verb applies to the item in the current c
 | `drop` | Abandon the item, keeping the record with one line why |
 | `later` | Move to the backlog as a new `F` |
 | `review` | Review (or re-review) the plan named |
-| `picks` | Take the choices clicked on a DFDesigner board and proceed when settled |
+| `picks` | Take the choices made on a DFDesigner board and proceed when settled; with extensive editing advice, revise and show again first |
+| `wip` | The owner is still deciding on a DFDesigner board; make the suggested changes to it and keep its choices |
 | `accept` | Accept a passed review and authorize the plan merge |
 
 Answers to questions are just the option IDs: `Q1a Q2c`. Free text after an ID overrides the options: `Q2 only on Windows 11`.
@@ -51,17 +52,13 @@ Record the resolved choices. `ok` uses chat recommendations, `picks` uses the bo
 
 If a consequential dependency or interpretation remains open, ask only about that gap. Honor review-first and other limits. Otherwise continue the agreed work, including plan approval and dispatch where applicable. None of these shortcuts accepts a review, merges a plan, or grants unrelated permissions. After a pass require `accept` or equally explicit final acceptance.
 
-### `picks`
-This applies only when [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) is installed. Its `dfdesigner` skill explains how to make and show a board.
-
-`picks` answers a board's questions from the owner's clicks in DFDesigner: the `selections.yaml` next to the board in the current context (the pass on screen, or the board from your last message).
-- Text after it overrides only the questions it names: `picks, Q2 warmer`. The chat reply always wins over the file.
-- A question with no click takes the default (the option marked `data-rec`, which the board shows selected). Leaving it is usually a conscious choice, so count it as the owner's answer and don't ask again. If the board marks no default and you gave none in chat, the question is unanswered: ask.
-- A question can hold typed text, saved as `Q2: { text: … }`, or `Q2: { option: b, text: … }` when an option was picked too. Text alone is the answer and replaces the default, like free text after an ID in chat. Text beside an option qualifies it. Text beside `deny` says what to do instead, so the question is settled. Quote the text when you repeat the answers: `D4-Q2 (typed: "warmer")`.
-- An empty question that only has a text field has no default. It is unanswered: leave it open and don't guess. Hold back only the work that depends on it.
-- A question marked `deny` (the owner right-clicked it: none of the options) is open. If the message does not say what to do instead, **do not proceed**; ask about that question. The owner may have forgotten to elaborate.
-- Before acting, repeat the answers you read with full IDs and their source, e.g. `D4-Q1b (picked), D4-Q2a (default), D4-Q3 denied: what instead?`. Record them the same way (`owner: picks → D4-Q1b`).
-- No `selections.yaml`, or more than one pass could be meant: ask instead of guessing.
+### `picks` and `wip`
+These apply only when [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) is installed. Its `dfdesigner` skill explains how to make and show a board, and holds the full rules for both replies. Read it before acting. What DFDesign adds:
+- `picks` means the board in the current context: the pass on screen, or the board from your last message. If more than one pass could be meant, ask.
+- Before acting, repeat the answers with full IDs, all in the same form, and record them the same way: `D4-Q1b, D4-Q2 (typed: "warmer"), D4-Q3 denied: what instead?` (`owner: picks → D4-Q1b`).
+- Once every question is settled, `picks` starts the agreed work (Proceeding, above). An unresolved `deny` or an unanswered question holds back the work that depends on it.
+- With extensive editing advice, `picks` is not a go-ahead. Don't build, write or approve a plan, or dispatch until the owner replies to the revised pass.
+- `wip` means the owner is still deciding. It also wins over `ok` and `go` for that board in the same message. Record no answers.
 
 ## Asking questions
 - Number questions `Q1`, `Q2`, …. In chat, put the question on its own line and prefer one option per line. Use lowercase letters and put `*` immediately after the recommended letter, as in `a* SQLite`. Use just the letter for other options, as in `b JSON`. Put the questions in a code block, as below, so the stars stay visible and the lines stay separate. With a question tool, use its native recommendation marker if available.

@@ -66,7 +66,22 @@ The skills are written in English. Your agent replies and writes in your languag
 | [dfs-localize-cn-en](skills/dfs-localize-cn-en/SKILL.md) | "Translate this app into Chinese", or into English |
 | [dfs-standards](skills/dfs-standards/SKILL.md) | "Show my DFDesign settings" |
 
+## What to reply in chat
+
 Plans, findings and questions get short IDs, so `P1 fix R1-A, waive R1-B` is a complete message.
+
+| Reply | What happens |
+|---|---|
+| `ok` | Takes the recommended answers and carries on |
+| `ok, Q2b` | The same, but with option b for question 2 |
+| `Q1a Q2c` | Answers only those questions |
+| `go` | Starts work that's already settled |
+| `P1 review` | Checks the result of plan 1 |
+| `fix R1-A` | Fixes that finding |
+| `waive R1-B` | Leaves that finding as it is |
+| `later R1-C` | Saves it as an idea for another time |
+| `drop P1` | Abandons the plan and keeps a note of why |
+| `accept` | Accepts a passed review and merges the plan |
 
 DFDesign's own install uses the wizard that `dfs-agent-installer` teaches.
 
@@ -82,7 +97,9 @@ DFDesign's own install uses the wizard that `dfs-agent-installer` teaches.
 
 Your choices live in one file, `skills/dfs-standards/settings.local.md`, and your agent can change them for you. Everything else is Markdown you can edit. `ADAPT.md` in the zip, or [release/ADAPT.md](https://github.com/DysonFabienSun/dfdesign/blob/main/release/ADAPT.md) here, covers updating, removing and changing the skills.
 
-DFDesign works on its own. If you often choose between designs, [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) is a separate viewer that lets you click the option you like.
+## Works well together
+
+DFDesign works on its own. [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) is a Windows viewer for the designs your agent makes. With both, your agent shows a plan's visual questions as a board, you click the options you like and reply `picks`, and your choices go into the plan.
 
 ## For agents
 

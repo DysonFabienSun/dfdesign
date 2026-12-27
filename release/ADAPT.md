@@ -65,7 +65,7 @@ Report what was created and where. Then explain, in a few lines, with one of the
 - "Execute P1" builds it, "P1 review" checks it, and `accept` finishes it.
 - Small fixes need no plan. Just ask.
 
-Offer to start with one of these, and point to `docs/manual.md`. If the user picks between designs often, mention [DFDesigner](https://github.com/DysonFabienSun/dfdesigner), a separate Windows viewer for clickable design options. DFDesign works without it. Setup ends here.
+Offer to start with one of these, and point to `docs/manual.md`. On Windows, mention [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) once: a separate viewer where the user clicks the design they like, and the choice goes into the plan. DFDesign works without it. Don't install it unless they ask. Setup ends here.
 
 ## Update
 Keep the old folder until the new one works. Copy its `skills/dfs-standards/settings.local.md` into the new folder. Ask whether the user edited any skills, and carry those edits over. Run `scripts/install-skills.ps1 -Target <skills folder> -Remove` from the old folder, then the install from the new one. Leave the old folder for the user to delete.
