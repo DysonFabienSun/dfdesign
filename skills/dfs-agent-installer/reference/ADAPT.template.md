@@ -30,7 +30,7 @@ Ask these together, with the recommended choice first:
 Report what was created and where, what was skipped and anything still to check. Then <open the guide, or run a first real task>.
 
 ## Update
-<What to carry over, how to switch, and what to leave for the user to delete. Say how to keep both, if that's possible.>
+<What to carry over, how to switch, and what to leave for the user to delete. Say how to keep both, if that's possible. If the app runs from source, use the steps in `update-with-changes.md` so the user's own changes survive.>
 
 ## Remove
 <What to remove, and what stays: usually the user's data.>

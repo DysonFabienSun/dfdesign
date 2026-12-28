@@ -44,7 +44,7 @@ Copy `reference/ADAPT.template.md` to `release/ADAPT.md` and fill it in. What ma
 - **Give exact commands and the result to expect.** Say what to do when one fails. Never overwrite something that's already there, and say what to offer instead of only what not to do.
 - **Prove it works** by using it for real, not just by checking that files exist.
 - **Finish by showing it.** End with a guide, a sample or a first task, not a list of files.
-- **Say how to update and remove it,** and what stays behind.
+- **Say how to update and remove it,** and what stays behind. For something that runs from source, the update keeps the recipient's own changes: adapt `reference/update-with-changes.md`.
 
 ## 4. Make it start by itself
 - **README:** near the top, a "send this to your agent" sentence with the link, then what the recipient needs and what the agent will ask. Near the end, a "For agents" section: where to put it, what to download, and which file to follow.

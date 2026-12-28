@@ -41,7 +41,7 @@ One word before the IDs. With no ID, a verb applies to the item in the current c
 | `drop` | Abandon the item, keeping the record with one line why |
 | `later` | Move to the backlog as a new `F` |
 | `review` | Review (or re-review) the plan named |
-| `picks` | Take the choices made on a DFDesigner board and proceed when settled; with extensive editing advice, revise and show again first |
+| `picks` | Take the choices made on a DFDesigner board and proceed when settled; name the board (`picks D4`) when several are waiting; with extensive editing advice, revise and show again first |
 | `wip` | The owner is still deciding on a DFDesigner board; make the suggested changes to it and keep its choices |
 | `accept` | Accept a passed review and authorize the plan merge |
 
@@ -54,7 +54,8 @@ If a consequential dependency or interpretation remains open, ask only about tha
 
 ### `picks` and `wip`
 These apply only when [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) is installed. Its `dfdesigner` skill explains how to make and show a board, and holds the full rules for both replies. Read it before acting. What DFDesign adds:
-- `picks` means the board in the current context: the pass on screen, or the board from your last message. If more than one pass could be meant, ask.
+- `picks` means the board in the current context: the pass on screen, or the board from your last message.
+- Plain `picks` is not accepted while more than one board waits for an answer. List the waiting boards in advance and give the replies that work: `picks D4`, or `picks D4 D5` for both. If plain `picks` comes anyway, take no answers and start nothing; ask which board is meant.
 - Before acting, repeat the answers with full IDs, all in the same form, and record them the same way: `D4-Q1b, D4-Q2 (typed: "warmer"), D4-Q3 denied: what instead?` (`owner: picks → D4-Q1b`).
 - Once every question is settled, `picks` starts the agreed work (Proceeding, above). An unresolved `deny` or an unanswered question holds back the work that depends on it.
 - With extensive editing advice, `picks` is not a go-ahead. Don't build, write or approve a plan, or dispatch until the owner replies to the revised pass.

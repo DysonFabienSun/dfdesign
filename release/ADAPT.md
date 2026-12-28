@@ -1,4 +1,4 @@
-# Start here · DFDesign 1.0.0
+# Start here · DFDesign 1.1.0
 
 Extract the whole folder to a permanent location, open it in your coding agent and say:
 
@@ -68,7 +68,38 @@ Report what was created and where. Then explain, in a few lines, with one of the
 Offer to start with one of these, and point to `docs/manual.md`. On Windows, mention [DFDesigner](https://github.com/DysonFabienSun/dfdesigner) once: a separate viewer where the user clicks the design they like, and the choice goes into the plan. DFDesign works without it. Don't install it unless they ask. Setup ends here.
 
 ## Update
-Keep the old folder until the new one works. Copy its `skills/dfs-standards/settings.local.md` into the new folder. Ask whether the user edited any skills, and carry those edits over. Run `scripts/install-skills.ps1 -Target <skills folder> -Remove` from the old folder, then the install from the new one. Leave the old folder for the user to delete.
+The links show which folder is in use. Look for the user's own changes there before changing anything. `<new>` is the newest release. `settings.local.md` isn't a change: Git ignores it, and it carries over.
+
+- **Clone** (the folder has `.git`): run `git fetch --tags origin`, then `git status --short` and `git log --oneline origin/main..HEAD`. If both print nothing, run `git pull --ff-only`. The links and settings already point to this folder.
+- **Zip:** the first line of its `ADAPT.md` names its version. Download that version's zip from the [releases](https://github.com/DysonFabienSun/dfdesign/releases) and compare: `git diff --no-index --stat "<that release>" "<old folder>"`, ignoring `settings.local.md` and `removed-links.txt`. If nothing else differs, switch to the new folder:
+  1. Copy `skills/dfs-standards/settings.local.md` into the new folder, and `removed-links.txt` if there is one.
+  2. Run `scripts/install-skills.ps1 -Target "<skills folder>" -Remove` from the old folder, then the install from the new one, for each skills folder.
+  3. Leave the old folder for the user to delete.
+
+Finish with "Check it" above. If the skills were copied instead of linked, compare those copies too, and copy the new ones in after the user agrees.
+
+### Keep the user's changes
+If anything differs, tell the user in a sentence or two what they changed, and that you'll try to keep it. Work beside their copy, which stays in use until the new one is ready. If Git has no name and email set, put `-c user.name=local -c user.email=local@localhost` after `git` in every `commit` and `merge`.
+
+1. **Combine a clone.** Look at the list from `git status` first and leave out anything private. Skip the first line if this copy is already on `my-changes`, and the next two if nothing is uncommitted.
+
+   ```powershell
+   git switch -c my-changes
+   git add -A
+   git commit -m "My changes"
+   git worktree add -b update-<new> "../DFDesign update" my-changes
+   git -C "../DFDesign update" merge v<new> -m "Update to <new>"
+   ```
+
+   **Combine a zip copy.** Make a temporary repository (`git init`, `git config core.autocrlf false`). Commit the old release and create the branch `new`. On a second branch `mine`, replace the files with the user's folder and commit. On `new`, replace them with the new release and commit. Then merge `new` into `mine`. Leave out `settings.local.md` and `removed-links.txt`.
+2. **Resolve conflicts one by one.** Find out what the user wanted, start from the new version's text and put their change back in. If the new version already says it, drop the change and say so. Never settle a conflict by taking one side of a whole file without looking.
+3. **Read the combined skills.** A clean merge can still leave two rules that contradict each other. If the user changed a rule, search `skills/` for other places that repeat it.
+4. **Switch over.** Say what stays, what the new version replaced and what you rewrote. After a yes, for a clone run `git merge --ff-only update-<new>` in the user's folder, then `git worktree remove "../DFDesign update"` and `git branch -d update-<new>`. If something is wrong, `git reset --keep ORIG_HEAD` straight after the merge brings the old version back. For a zip copy, put the combined files in a new permanent folder and follow the three steps above.
+
+**If it doesn't work out,** because the new version rewrote the part they changed, don't keep patching. Remove the combined folder (for a clone, `git worktree remove --force "../DFDesign update"` and `git branch -D update-<new>`). Say plainly what clashes and offer:
+
+- **Use the GitHub version** (recommended, less work). Their changes stay on the branch `my-changes` or in the old folder. For a clone, run `git switch -C main --track origin/main`. Rules of their own can go in `settings.local.md`, which updates never touch.
+- **Keep their version and stop updating.** Nothing changes, and improvements don't arrive either.
 
 ## Remove
 Run `scripts/install-skills.ps1 -Target <skills folder> -Remove`. It takes away only the links to this folder. Projects keep their `AGENTS.md` and plans, which are ordinary files.
