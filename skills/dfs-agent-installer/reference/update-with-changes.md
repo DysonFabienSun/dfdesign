@@ -24,7 +24,7 @@ git worktree add -b update-<new> "../<App> update" my-changes
 git -C "../<App> update" merge v<new> -m "Update to <new>"
 ```
 
-**Zip:** make a temporary repository with `git init` and `git config core.autocrlf false`. Commit the installed release, and create the branch `new` there. On a second branch `mine`, replace the files with the user's folder and commit. On `new`, replace them with the new release and commit. Then merge `new` into `mine`. Leave out `node_modules` and the "carry over" files, and copy those afterwards.
+**Zip:** make a temporary repository with `git init` and `git config core.autocrlf input`. Commit the installed release, and create the branch `new` there. On a second branch `mine`, replace the files with the user's folder and commit. On `new`, replace them with the new release and commit. Then merge `new` into `mine`. Leave out `node_modules` and the "carry over" files, and copy those afterwards.
 
 ### 3. Resolve and check
 For each conflict, read both sides and find out what the user wanted. Start from the new version's code and put the user's change back in. If the new version already does what they wanted, drop their change and say so. Look at changed files without conflicts too: a merge can be clean and still break something.
